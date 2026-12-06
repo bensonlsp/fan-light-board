@@ -4,14 +4,14 @@ const colors=['#ff93c7','#73efff','#ffe26d','#ffffff','#ba9eff'];
 const line=(text,color=colors[0],scale=1,wrap=true)=>({text,color,scale,wrap});
 const base={effect:'static',speed:5,bounce:false,density:'medium',left:'',right:'',spriteSize:1};
 const presets=[
-  {...base,name:'もう一回',lines:[line('もう一回'),line('YOASOBI',colors[1],.49,false)],left:'guy',right:'cheer',bounce:true},
+  {...base,name:'もう一回',lines:[line('もう一回'),line('YOASOBI',colors[1],.49,false)],effect:'encore',left:'guy',right:'cheer',bounce:true},
   {...base,name:'アンコール',lines:[line('アンコール!')],effect:'blink',left:'heart',right:'heart'},
   {...base,name:'YOASOBI',lines:[line('YOASOBI')],effect:'rainbow'},
   {...base,name:'ありがとう',lines:[line('ありがとう',colors[2])],effect:'scroll'},
   {...base,name:'大好き',lines:[line('大好き',colors[0])],left:'star',right:'heart'}
 ];
 const clamp=(n,min,max,fallback)=>Number.isFinite(Number(n))?Math.min(max,Math.max(min,Number(n))):fallback;
-const effects={static:'靜止',scroll:'走馬燈',blink:'閃爍',rainbow:'彩虹'};
+const effects={static:'靜止',encore:'華麗安可',scroll:'走馬燈',blink:'閃爍',rainbow:'彩虹'};
 const names={'':'無',guy:'眼鏡仔',cheer:'紫髮打氣',idle:'紫髮企姿',heart:'心心',star:'星星',stick:'應援棒'};
 function clean(b={}){
   const lines=Array.isArray(b.lines)&&b.lines.length?b.lines:[line('もう一回')];
@@ -29,8 +29,10 @@ try{
     const oldNames=['再來一次','安可','YOASOBI','多謝你哋','最鍾意你'];
     boards=arr.map(raw=>{
       const board=clean(raw);
+      const rawName=board.name;
       const preset=presets[oldNames.indexOf(board.name)];
       if(preset && board.lines[0].text===preset.lines[0].text)board.name=preset.name;
+      if((rawName==='再來一次'||board.name==='もう一回') && board.lines[0].text==='もう一回' && board.left==='guy' && board.right==='cheer' && board.effect==='static')board.effect='encore';
       return board;
     });
   }

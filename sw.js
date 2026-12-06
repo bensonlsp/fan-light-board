@@ -1,5 +1,5 @@
 const prefix='fans-led:'+self.registration.scope+':';
-const cacheName=prefix+'v2';
+const cacheName=prefix+'v3';
 const assets=['index.html','style.css','app.js','render.js','sprites.js','sprites-preview.html','check-sprites.js','manifest.webmanifest','sw.js','icon.svg','icon-192.png','icon-512.png','README.md'];
 const urls=new Set(assets.map(path=>new URL('./'+path,self.registration.scope).href));
 self.addEventListener('install',event=>{
